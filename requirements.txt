@@ -1,0 +1,11 @@
+torch
+torchvision
+torchaudio
+timm
+numpy
+pandas
+pillow
+matplotlib
+scikit-learn
+tqdm
+ipywidgets
