@@ -1,5 +1,4 @@
-# CMAF-IDC Failure Case Analysis
-
+# CMAF-IDC 
 This repository contains a reproducible, modular implementation for IDC histopathology classification and reviewer-requested qualitative error analysis.
 
 The workflow supports:
