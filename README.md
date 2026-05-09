@@ -65,8 +65,8 @@ python -m ipykernel install --user --name cmaf_idc --display-name "Python (cmaf_
 
 ```powershell
 python scripts/prepare_splits.py ^
-  --data-root "C:\Users\ativi\Desktop\Datasets\IDC" ^
-  --output-dir "C:\Users\ativi\Desktop\Datasets\IDC_patient_level_splits"
+  --data-root "your path\Datasets\IDC" ^
+  --output-dir "your path\Datasets\IDC_patient_level_splits"
 ```
 
 This creates:
@@ -82,9 +82,9 @@ dataset_summary.csv
 
 ```powershell
 python scripts/train_idc.py ^
-  --train-csv "C:\Users\ativi\Desktop\Datasets\IDC_patient_level_splits\train.csv" ^
-  --val-csv "C:\Users\ativi\Desktop\Datasets\IDC_patient_level_splits\val.csv" ^
-  --output-dir "C:\Users\ativi\Desktop\Datasets\IDC_outputs" ^
+  --train-csv "your path\Datasets\IDC_patient_level_splits\train.csv" ^
+  --val-csv "your path\Datasets\IDC_patient_level_splits\val.csv" ^
+  --output-dir "your path\Datasets\IDC_outputs" ^
   --epochs 10 ^
   --batch-size 32
 ```
@@ -99,10 +99,10 @@ best_cmafnet_idc_reproduced.pth
 
 ```powershell
 python scripts/evaluate_idc.py ^
-  --test-csv "C:\Users\ativi\Desktop\Datasets\IDC_patient_level_splits\test.csv" ^
-  --val-csv "C:\Users\ativi\Desktop\Datasets\IDC_patient_level_splits\val.csv" ^
-  --checkpoint "C:\Users\ativi\Desktop\Datasets\IDC_outputs\best_cmafnet_idc_reproduced.pth" ^
-  --output-dir "C:\Users\ativi\Desktop\Datasets\IDC_outputs"
+  --test-csv "your path\Datasets\IDC_patient_level_splits\test.csv" ^
+  --val-csv "your path\Datasets\IDC_patient_level_splits\val.csv" ^
+  --checkpoint "your path\Datasets\IDC_outputs\best_cmafnet_idc_reproduced.pth" ^
+  --output-dir "your path\Datasets\IDC_outputs"
 ```
 
 This creates:
@@ -118,9 +118,9 @@ test_confusion_matrix_idc.png
 
 ```powershell
 python scripts/make_failure_figures.py ^
-  --predictions-csv "C:\Users\ativi\Desktop\Datasets\IDC_outputs\test_predictions_with_errors.csv" ^
-  --checkpoint "C:\Users\ativi\Desktop\Datasets\IDC_outputs\best_cmafnet_idc_reproduced.pth" ^
-  --output-dir "C:\Users\ativi\Desktop\Datasets\IDC_outputs\failure_analysis" ^
+  --predictions-csv "your path\Datasets\IDC_outputs\test_predictions_with_errors.csv" ^
+  --checkpoint "your path\Datasets\IDC_outputs\best_cmafnet_idc_reproduced.pth" ^
+  --output-dir "your path\Datasets\IDC_outputs\failure_analysis" ^
   --n-fp 4 ^
   --n-fn 4 ^
   --rows-per-page 4
@@ -137,23 +137,3 @@ failure_cases_triplet_publication_idc_page2.png
 failure_cases_triplet_publication_idc_page2.pdf
 ```
 
-## GitHub upload
-
-After checking the code locally:
-
-```powershell
-git init
-git add .
-git commit -m "Initial CMAF-IDC failure analysis implementation"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/cmaf-idc-failure-analysis.git
-git push -u origin main
-```
-
-Do not commit the dataset, model checkpoints, or output files. They are excluded in `.gitignore`.
-
-## Recommended dissertation wording
-
-Use wording such as:
-
-> Because the original checkpoint and prediction files were no longer available, an additional reproduced CMAF-Net-style evaluation was conducted to generate qualitative failure-case analysis. The reproduced model was not used to replace the original reported quantitative results; rather, it was used to identify representative false-positive and false-negative IDC patches and to examine vulnerable morphology patterns using Grad-CAM and image-derived morphology proxies.
